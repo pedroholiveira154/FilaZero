@@ -1,6 +1,6 @@
 -- Use este arquivo se o schema falhou ao criar movimentacoes_estoque
 -- e as demais tabelas já existem. Ele NÃO apaga o banco nem os dados.
-USE totem_cantina;
+USE filazero;
 
 CREATE TABLE IF NOT EXISTS movimentacoes_estoque (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

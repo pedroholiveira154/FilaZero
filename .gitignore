@@ -1,4 +1,5 @@
 *.env
 node_modules/
 npm-debug.log*
+public/img/uploads/
 .DS_Store

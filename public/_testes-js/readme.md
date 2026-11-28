@@ -1,7 +1,4 @@
-## instalem o selenium com o npm i selenium-webdriver
-
 ### Casos de teste que devem automatizar:
-    -   alguns testes vocês teram que fazer manualmente( como o responsividade), nesse caso, só me falem o que precisa melhorar e tals
 
 Caso de teste 6: O usuário deve ser capaz de navegar entre as categorias de produtos.
 

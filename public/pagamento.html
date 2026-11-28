@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cantina - Pagamento</title>
+    <meta name="description" content="Confira o valor do pedido e escolha a forma de pagamento na cantina.">
+    <!-- Etapa do fluxo de compra: não precisa aparecer em mecanismos de busca. -->
+    <meta name="robots" content="noindex, nofollow">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
@@ -29,18 +32,56 @@
             <button type="button" onclick="retornar()" class="botao-voltar">Voltar</button>
         </div>
 
-        <section class="painel-etapa" aria-label="Forma de pagamento">
-            <div id="resumo-total-pagamento">
-                <p>Total a pagar:</p>
+        <!-- ======================================================================
+             ETAPA DE PAGAMENTO
+             Duas áreas lado a lado (uma sobre a outra em telas estreitas):
+             1. resumo em vermelho com o valor a pagar;
+             2. pergunta e botões das formas de pagamento.
+             Os ids #resumo-total-pagamento, #preco-total, #opcoes-pagamento e
+             #pagamento-* são usados pelo script.js: não renomeie.
+             ====================================================================== -->
+        <section class="painel-etapa pagamento-etapa" aria-label="Forma de pagamento">
+
+            <!-- 1. RESUMO: o script.js escreve o valor total dentro de #preco-total -->
+            <div id="resumo-total-pagamento" class="pagamento-resumo">
+                <p class="pagamento-resumo-rotulo">Valor a pagar</p>
                 <div id="preco-total"></div>
-                <p>Insira a forma de pagamento:</p>
+                <div id="lista-produtos"></div>
             </div>
 
-            <div id="opcoes-pagamento" role="group" aria-label="Forma de pagamento">
-                <button type="button" class="botao-forma-pagamento" id="pagamento-debito" data-forma="debito" aria-pressed="false">Débito</button>
-                <button type="button" class="botao-forma-pagamento" id="pagamento-credito" data-forma="credito" aria-pressed="false">Crédito</button>
-                <button type="button" class="botao-forma-pagamento" id="pagamento-dinheiro" data-forma="dinheiro" aria-pressed="false">Dinheiro</button>
-                <button type="button" class="botao-forma-pagamento" id="pagamento-pix" data-forma="pix" aria-pressed="false">Pix</button>
+            <!-- 2. FORMAS DE PAGAMENTO -->
+            <div class="pagamento-formas">
+                <h2 class="pagamento-formas-titulo" id="titulo-formas-pagamento">Como você prefere pagar?</h2>
+
+                <div id="opcoes-pagamento" role="group" aria-labelledby="titulo-formas-pagamento">
+
+                    <button type="button" class="botao-forma-pagamento" id="pagamento-debito" data-forma="debito" aria-pressed="false">
+                        <span class="forma-icone" aria-hidden="true"><img src="img/imgCompra/cartao.svg" alt="Débito"></span>
+                        <span class="forma-nome">Débito</span>
+                        <span class="forma-marca" aria-hidden="true"></span>
+                    </button>
+
+                    <button type="button" class="botao-forma-pagamento" id="pagamento-credito" data-forma="credito" aria-pressed="false">
+                        <span class="forma-icone" aria-hidden="true"><img src="img/imgCompra/cartao.svg" alt="Crédito"></span>
+                        <span class="forma-nome">Crédito</span>
+                        <span class="forma-marca" aria-hidden="true"></span>
+                    </button>
+
+                    <button type="button" class="botao-forma-pagamento" id="pagamento-dinheiro" data-forma="dinheiro" aria-pressed="false">
+                        <span class="forma-icone" aria-hidden="true"><img src="img/imgCompra/dinheiro.svg" alt="Dinheiro"></span>
+                        <span class="forma-nome">Dinheiro</span>
+                        <span class="forma-marca" aria-hidden="true"></span>
+                    </button>
+
+                    <button type="button" class="botao-forma-pagamento" id="pagamento-pix" data-forma="pix" aria-pressed="false">
+                        <span class="forma-icone" aria-hidden="true"><img src="img/imgCompra/pix.svg" alt="PIX"></span>
+                        <span class="forma-nome">Pix</span>
+                        <span class="forma-marca" aria-hidden="true"></span>
+                    </button>
+                </div>
+
+                <!-- Some quando uma forma é escolhida (veja .pagamento-formas-apoio no CSS) -->
+                <p class="pagamento-formas-apoio">Escolha uma opção para liberar o botão PAGAR.</p>
             </div>
         </section>
     </main>

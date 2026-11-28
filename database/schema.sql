@@ -1,9 +1,12 @@
 -- =====================================================================
--- totem-cantina - schema para MySQL Server 8.0.44
---
--- ATENÇÃO: este script recria o banco e APAGA os dados atuais.
--- Faça backup antes de executar. Remova/comente o DROP se não quiser apagar.
+-- filazero - schema para MySQL Server 8.0.44
 -- =====================================================================
+
+CREATE DATABASE IF NOT EXISTS filazero
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE filazero;
 
 CREATE TABLE categorias (
     id INT AUTO_INCREMENT PRIMARY KEY,

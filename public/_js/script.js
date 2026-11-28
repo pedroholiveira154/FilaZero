@@ -28,6 +28,8 @@ const pg_finalizar = document.getElementById('pagina-finalizar')
 // FUNCOES - INDEX
 // =============================================
 if (pg_index) {
+
+    localStorage.removeItem("carrinho");
     function iniciarPedido() {
 
         let nome = input_nome.value.toUpperCase();
@@ -95,16 +97,17 @@ function formatarPreco(preco) {
 }
 
 function mostrarTotal(total) {
-    document.getElementById("preco-total").innerHTML = `
-            <img
-                class="icone-carrinho"
-                src="img/imgCompra/carrinho-de-compras.png"
-                alt=""
-            >
-            <h1>R$ ${formatarPreco(total)}</h1>
+    const precoTotal = document.getElementById("preco-total");
+
+    const iconeCarrinho = document.body.id !== "pagina-pagamento"
+        ? `<img class="icone-carrinho" src="img/imgCompra/carrinho-de-compras.svg" alt="">`
+        : "";
+
+    precoTotal.innerHTML = `
+        ${iconeCarrinho}
+        <h1>R$ ${formatarPreco(total)}</h1>
     `;
 }
-
 
 // =============================================
 // FUNCOES - CARDAPIO
@@ -265,7 +268,7 @@ if (pg_pedido) {
             <div class="remover-item-pedido">
                 <button type="button" class="botao-remover-item" onclick="remover(${index})"
                     aria-label="Remover ${produto.nome}">
-                    <img src="img/imgCompra/lixeira-de-reciclagem.png" alt="">
+                    <img src="img/imgCompra/lixeira-de-reciclagem.svg" alt="lixeira">
                 </button>
             </div>
 
@@ -302,18 +305,6 @@ if (pg_pedido) {
 
         location.reload();
     }
-
-
-    // // botão pagar
-    // function pagar() {
-
-    //     alert("Compra realizada!");
-
-    //     localStorage.removeItem("carrinho");
-
-    //     window.location.href = "index.html";
-    // }
-
 
     function redirecionarPagamento() {
         window.location.href = 'pagamento.html';
@@ -361,8 +352,6 @@ if (pg_pagamento) {
 
 }
 
-// ADAPTADO: antes esse botão só limpava o carrinho e redirecionava,
-// sem gravar nada. Agora ele registra o pedido de verdade via API.
 async function pagar() {
 
     if (!formaPagamentoEscolhida) {
@@ -413,7 +402,7 @@ async function pagar() {
         await Swal.fire({
             title: 'Tudo certo!',
             text: 'Sua compra foi oficialmente realizada.',
-            icon: 'sucess',
+            icon: 'success',
         });
         localStorage.removeItem("carrinho");
         window.location.href = "finalizar.html";
